@@ -10,6 +10,7 @@ function cov(file: string) {
 
 /** Branded FlipHTML5 reader on magazines.foodandtravelmagazine.com */
 const FB = {
+  holiday2026: "https://magazines.foodandtravelmagazine.com/books/ubfj/",
   spring2026: "https://magazines.foodandtravelmagazine.com/books/cbkx/",
   winter2025: "https://magazines.foodandtravelmagazine.com/books/izvi/",
   holiday2025: "https://magazines.foodandtravelmagazine.com/books/qvsx/",
@@ -26,6 +27,18 @@ export async function seedMagazinesIfEmpty(prisma: PrismaClient) {
 
   await prisma.magazine.createMany({
     data: [
+      {
+        slug: "holiday-2026",
+        displayTitle: "Holiday 2026",
+        releaseDate: new Date("2026-11-09"),
+        releaseLabel: "November 9, 2026",
+        blurb:
+          "The Holiday 2026 Special Issue of Food & Travel Magazine opens with an exclusive cover interview with Chef Guy Fieri—restaurateur, Emmy Award-winning host, and the Mayor of Flavortown—on the road from Diners, Drive-Ins and Dives to a Hollywood Walk of Fame star. Holiday spirit meets destination travel inside: Christmas in Canton, Illinois; a pour-with-a-view trip through Missouri Wine Country; and stops from Ann Arbor and Athens to Crawford County, York County, Kennebunkport, Folly Beach, Alpharetta, Columbus, Rutherford County, Little Rock, Louisiana’s River Parishes, Santa Fe, Greater Zion, Lodi, and Walla Walla. Also featured: an exclusive conversation with Chef Daniel Boulud on French technique and America’s culinary scene. This edition is built for the table and the trip—where to go, what to taste, and why it matters this season.",
+        coverSrc: cov("foodandtravel-holiday-2026.jpg"),
+        pdfSrc: "",
+        flipbookUrl: FB.holiday2026,
+        purchaseUrl: null,
+      },
       {
         slug: "spring-2026",
         displayTitle: "Spring 2026",
