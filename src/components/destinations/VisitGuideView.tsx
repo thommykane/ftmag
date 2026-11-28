@@ -78,9 +78,18 @@ export function VisitGuideView({
       {paragraphs.length > 0 && (
         <article className="ftmag-panel mx-auto max-w-3xl rounded-xl border border-[#c9a227]/20 p-6 md:p-10">
           <div className="space-y-5 text-sm leading-relaxed text-white/85 md:text-[15px] md:leading-relaxed">
-            {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+            {paragraphs.map((p, i) =>
+              p.startsWith("## ") ? (
+                <h3
+                  key={i}
+                  className="pt-3 text-base font-semibold tracking-[0.04em] text-[#e8d48b] md:text-lg"
+                >
+                  {p.slice(3)}
+                </h3>
+              ) : (
+                <p key={i}>{p}</p>
+              ),
+            )}
           </div>
         </article>
       )}

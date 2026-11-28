@@ -1,4 +1,5 @@
 import { SUMMER_2026_GUIDES } from "./summer2026Guides";
+import { LOCATIONS_NEW_GUIDES, LOCATIONS_GUIDE_OVERRIDES } from "./locationsData";
 import { SPRING_2026_GUIDES } from "./spring2026Guides";
 
 export type VisitGuide = {
@@ -16,7 +17,15 @@ export type VisitGuide = {
   ctaLabel?: string;
 };
 
-export const VISIT_GUIDES: VisitGuide[] = [...SUMMER_2026_GUIDES, ...SPRING_2026_GUIDES];
+export const VISIT_GUIDES: VisitGuide[] = [
+  ...SUMMER_2026_GUIDES,
+  ...SPRING_2026_GUIDES,
+  ...LOCATIONS_NEW_GUIDES,
+].map((g) => {
+  // Content from the "Locations Data" archive (newest issue wins) overrides older copies.
+  const ov = LOCATIONS_GUIDE_OVERRIDES[`${g.stateSlug}/${g.visitSlug}`];
+  return ov ? { ...g, ...ov } : g;
+});
 
 export function getVisitGuide(
   stateSlug: string,

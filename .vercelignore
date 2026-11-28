@@ -12,3 +12,6 @@ public/summer 25/
 .tmp-fall-winter-2025-text/
 node_modules
 .next
+
+public/Locations Data/
+.tmp-locations/
