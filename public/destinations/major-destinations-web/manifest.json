@@ -660,7 +660,14 @@
     "/destinations/major-destinations-web/amarillo/01-image.jpg",
     "/destinations/major-destinations-web/amarillo/02-image.jpg"
   ],
-  "arlington": [],
+  "arlington": [
+    "/destinations/major-destinations-web/arlington/01-image.jpg",
+    "/destinations/major-destinations-web/arlington/02-image.jpg",
+    "/destinations/major-destinations-web/arlington/03-image.jpg",
+    "/destinations/major-destinations-web/arlington/04-image.jpg",
+    "/destinations/major-destinations-web/arlington/05-image.jpg",
+    "/destinations/major-destinations-web/arlington/06-image.jpg"
+  ],
   "beaumont": [
     "/destinations/major-destinations-web/beaumont/01-image.jpg"
   ],
@@ -671,13 +678,41 @@
     "/destinations/major-destinations-web/bryan/01-image.jpg",
     "/destinations/major-destinations-web/bryan/02-image.jpg"
   ],
-  "frisco": [],
-  "lufkin": [],
-  "marfa": [],
+  "frisco": [
+    "/destinations/major-destinations-web/frisco/01-image.jpg",
+    "/destinations/major-destinations-web/frisco/02-image.jpg",
+    "/destinations/major-destinations-web/frisco/03-image.jpg",
+    "/destinations/major-destinations-web/frisco/04-image.jpg",
+    "/destinations/major-destinations-web/frisco/05-image.jpg",
+    "/destinations/major-destinations-web/frisco/06-image.jpg"
+  ],
+  "lufkin": [
+    "/destinations/major-destinations-web/lufkin/01-image.jpg",
+    "/destinations/major-destinations-web/lufkin/02-image.jpg",
+    "/destinations/major-destinations-web/lufkin/03-image.jpg",
+    "/destinations/major-destinations-web/lufkin/04-image.jpg",
+    "/destinations/major-destinations-web/lufkin/05-image.jpg",
+    "/destinations/major-destinations-web/lufkin/06-image.jpg"
+  ],
+  "marfa": [
+    "/destinations/major-destinations-web/marfa/01-image.jpg",
+    "/destinations/major-destinations-web/marfa/02-image.jpg",
+    "/destinations/major-destinations-web/marfa/03-image.jpg",
+    "/destinations/major-destinations-web/marfa/04-image.jpg",
+    "/destinations/major-destinations-web/marfa/05-image.jpg",
+    "/destinations/major-destinations-web/marfa/06-image.jpg"
+  ],
   "midland": [
     "/destinations/major-destinations-web/midland/01-image.jpg"
   ],
-  "odessa": [],
+  "odessa": [
+    "/destinations/major-destinations-web/odessa/01-image.jpg",
+    "/destinations/major-destinations-web/odessa/02-image.jpg",
+    "/destinations/major-destinations-web/odessa/03-image.jpg",
+    "/destinations/major-destinations-web/odessa/04-image.jpg",
+    "/destinations/major-destinations-web/odessa/05-image.jpg",
+    "/destinations/major-destinations-web/odessa/06-image.jpg"
+  ],
   "plano": [
     "/destinations/major-destinations-web/plano/01-image.jpg",
     "/destinations/major-destinations-web/plano/02-image.jpg"
@@ -686,7 +721,14 @@
     "/destinations/major-destinations-web/rockport/01-image.jpg",
     "/destinations/major-destinations-web/rockport/02-image.jpg"
   ],
-  "heber-city": [],
+  "heber-city": [
+    "/destinations/major-destinations-web/heber-city/01-image.jpg",
+    "/destinations/major-destinations-web/heber-city/02-image.jpg",
+    "/destinations/major-destinations-web/heber-city/03-image.jpg",
+    "/destinations/major-destinations-web/heber-city/04-image.jpg",
+    "/destinations/major-destinations-web/heber-city/05-image.jpg",
+    "/destinations/major-destinations-web/heber-city/06-image.jpg"
+  ],
   "moab": [
     "/destinations/major-destinations-web/moab/01-image.jpg"
   ],
@@ -694,31 +736,108 @@
     "/destinations/major-destinations-web/abingdon/01-image.jpg",
     "/destinations/major-destinations-web/abingdon/02-image.jpg"
   ],
-  "bedford": [],
+  "bedford": [
+    "/destinations/major-destinations-web/bedford/01-image.jpg",
+    "/destinations/major-destinations-web/bedford/02-image.jpg",
+    "/destinations/major-destinations-web/bedford/03-image.jpg",
+    "/destinations/major-destinations-web/bedford/04-image.jpg",
+    "/destinations/major-destinations-web/bedford/05-image.jpg",
+    "/destinations/major-destinations-web/bedford/06-image.jpg"
+  ],
   "big-stone-gap": [
     "/destinations/major-destinations-web/big-stone-gap/01-image.jpg",
     "/destinations/major-destinations-web/big-stone-gap/02-image.jpg"
   ],
-  "culpeper": [],
-  "fredericksburg": [],
+  "culpeper": [
+    "/destinations/major-destinations-web/culpeper/01-image.jpg",
+    "/destinations/major-destinations-web/culpeper/02-image.jpg",
+    "/destinations/major-destinations-web/culpeper/03-image.jpg",
+    "/destinations/major-destinations-web/culpeper/04-image.jpg",
+    "/destinations/major-destinations-web/culpeper/05-image.jpg",
+    "/destinations/major-destinations-web/culpeper/06-image.jpg"
+  ],
+  "fredericksburg": [
+    "/destinations/major-destinations-web/fredericksburg/01-image.jpg",
+    "/destinations/major-destinations-web/fredericksburg/02-image.jpg",
+    "/destinations/major-destinations-web/fredericksburg/03-image.jpg",
+    "/destinations/major-destinations-web/fredericksburg/04-image.jpg",
+    "/destinations/major-destinations-web/fredericksburg/05-image.jpg",
+    "/destinations/major-destinations-web/fredericksburg/06-image.jpg"
+  ],
   "harrisonburg": [
     "/destinations/major-destinations-web/harrisonburg/01-image.jpg"
   ],
   "la-conner": [
     "/destinations/major-destinations-web/la-conner/01-image.jpg"
   ],
-  "oak-harbor": [],
-  "renton": [],
-  "vancouver": [],
+  "oak-harbor": [
+    "/destinations/major-destinations-web/oak-harbor/01-image.jpg",
+    "/destinations/major-destinations-web/oak-harbor/02-image.jpg"
+  ],
+  "renton": [
+    "/destinations/major-destinations-web/renton/01-image.jpg",
+    "/destinations/major-destinations-web/renton/02-image.jpg",
+    "/destinations/major-destinations-web/renton/03-image.jpg",
+    "/destinations/major-destinations-web/renton/04-image.jpg",
+    "/destinations/major-destinations-web/renton/05-image.jpg",
+    "/destinations/major-destinations-web/renton/06-image.jpg"
+  ],
+  "vancouver": [
+    "/destinations/major-destinations-web/vancouver/01-image.jpg",
+    "/destinations/major-destinations-web/vancouver/02-image.jpg",
+    "/destinations/major-destinations-web/vancouver/03-image.jpg",
+    "/destinations/major-destinations-web/vancouver/04-image.jpg",
+    "/destinations/major-destinations-web/vancouver/05-image.jpg",
+    "/destinations/major-destinations-web/vancouver/06-image.jpg"
+  ],
   "green-bay": [
     "/destinations/major-destinations-web/green-bay/01-image.jpg",
     "/destinations/major-destinations-web/green-bay/02-image.jpg"
   ],
-  "sheboygan": [],
-  "superior": [],
-  "buckhannon": [],
+  "sheboygan": [
+    "/destinations/major-destinations-web/sheboygan/01-image.jpg",
+    "/destinations/major-destinations-web/sheboygan/02-image.jpg",
+    "/destinations/major-destinations-web/sheboygan/03-image.jpg",
+    "/destinations/major-destinations-web/sheboygan/04-image.jpg",
+    "/destinations/major-destinations-web/sheboygan/05-image.jpg",
+    "/destinations/major-destinations-web/sheboygan/06-image.jpg"
+  ],
+  "superior": [
+    "/destinations/major-destinations-web/superior/01-image.jpg",
+    "/destinations/major-destinations-web/superior/02-image.jpg",
+    "/destinations/major-destinations-web/superior/03-image.jpg",
+    "/destinations/major-destinations-web/superior/04-image.jpg",
+    "/destinations/major-destinations-web/superior/05-image.jpg",
+    "/destinations/major-destinations-web/superior/06-image.jpg"
+  ],
+  "buckhannon": [
+    "/destinations/major-destinations-web/buckhannon/01-image.jpg",
+    "/destinations/major-destinations-web/buckhannon/02-image.jpg",
+    "/destinations/major-destinations-web/buckhannon/03-image.jpg",
+    "/destinations/major-destinations-web/buckhannon/04-image.jpg",
+    "/destinations/major-destinations-web/buckhannon/05-image.jpg",
+    "/destinations/major-destinations-web/buckhannon/06-image.jpg"
+  ],
   "casper": [
     "/destinations/major-destinations-web/casper/01-image.jpg"
   ],
   "cheyenne": [
-    "/dest
+    "/destinations/major-destinations-web/cheyenne/01-image.jpg",
+    "/destinations/major-destinations-web/cheyenne/02-image.jpg"
+  ],
+  "cody": [
+    "/destinations/major-destinations-web/cody/01-image.jpg",
+    "/destinations/major-destinations-web/cody/02-image.jpg",
+    "/destinations/major-destinations-web/cody/03-image.jpg",
+    "/destinations/major-destinations-web/cody/04-image.jpg",
+    "/destinations/major-destinations-web/cody/05-image.jpg",
+    "/destinations/major-destinations-web/cody/06-image.jpg"
+  ],
+  "fayetteville": [
+    "/destinations/major-destinations-web/fayetteville/01-image.jpg"
+  ],
+  "monroe": [
+    "/destinations/major-destinations-web/monroe/01-image.jpg",
+    "/destinations/major-destinations-web/monroe/02-image.jpg"
+  ]
+}
