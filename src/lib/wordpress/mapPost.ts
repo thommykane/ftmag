@@ -1,4 +1,5 @@
 import type { WpPost } from "./types";
+import { rewriteCmsMediaUrl } from "./cmsMediaUrl";
 import { decodeWpEntities, excerptWords, stripHtml } from "./parse";
 
 export type SeasonalFeedPost = {
@@ -40,10 +41,10 @@ export function mapWpPostToFeed(post: WpPost): SeasonalFeedPost {
     author?.avatar_urls?.["96"] ?? author?.avatar_urls?.["48"] ?? author?.avatar_urls?.["24"] ?? null;
 
   const media = post._embedded?.["wp:featuredmedia"]?.[0];
-  const featuredUrl = media?.source_url ?? null;
+  const featuredUrl = rewriteCmsMediaUrl(media?.source_url ?? null);
   const featuredAlt = media?.alt_text?.trim() || title;
 
-  const thumbUrl = avatar || featuredUrl;
+  const thumbUrl = rewriteCmsMediaUrl(avatar) || featuredUrl;
   const thumbAlt = author?.name ? `${author.name}` : featuredAlt;
 
   const cat = primaryCategory(post);

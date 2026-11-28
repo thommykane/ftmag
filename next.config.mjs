@@ -22,6 +22,16 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    // Proxy CMS media while cms.foodandtravelmagazine.com HTTPS cert is broken/propagating.
+    // Once HTTPS works end-to-end, image URLs can point at the CMS directly again.
+    return [
+      {
+        source: "/cms-media/:path*",
+        destination: "http://cms.foodandtravelmagazine.com/:path*",
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/**" },
@@ -29,6 +39,8 @@ const nextConfig = {
       { protocol: "https", hostname: "picsum.photos", pathname: "/**" },
       { protocol: "https", hostname: "placehold.co", pathname: "/**" },
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/**" },
+      { protocol: "https", hostname: "cms.foodandtravelmagazine.com", pathname: "/**" },
+      { protocol: "http", hostname: "cms.foodandtravelmagazine.com", pathname: "/**" },
     ],
   },
 };

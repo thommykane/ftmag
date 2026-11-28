@@ -1,8 +1,10 @@
 import sanitizeHtml from "sanitize-html";
+import { rewriteCmsMediaUrlsInHtml } from "./cmsMediaUrl";
 
 /** Sanitize WordPress post HTML for in-app rendering (server-side). */
 export function sanitizeWpPostHtml(dirty: string): string {
-  return sanitizeHtml(dirty, {
+  const withProxiedMedia = rewriteCmsMediaUrlsInHtml(dirty);
+  return sanitizeHtml(withProxiedMedia, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat([
       "img",
       "figure",

@@ -1,4 +1,8 @@
-/** Live WordPress CMS (SiteGround). HTTPS cert is currently expired; use HTTP until renewed. */
+/**
+ * Live WordPress CMS (SiteGround).
+ * Prefer HTTP until the new SSL cert is installed/propagated on cms.foodandtravelmagazine.com
+ * (as of now the host still presents a cert that expired Nov 5, 2026).
+ */
 const CMS_ORIGIN = "http://cms.foodandtravelmagazine.com";
 
 function stripTrailingSlash(url: string): string {
