@@ -2,16 +2,8 @@ import { getWordPressApiBase } from "./apiBase";
 import type { WpPost } from "./types";
 import { mapWpPostToFeed, type SeasonalFeedPost } from "./mapPost";
 
-const CMS_FALLBACK = "https://cms.foodandtravelmagazine.com";
-
-function resolveApiBase(): string | null {
-  const configured = getWordPressApiBase();
-  if (configured) return configured;
-  return `${CMS_FALLBACK.replace(/\/$/, "")}/wp-json`;
-}
-
 export async function fetchLatestPost(): Promise<SeasonalFeedPost | null> {
-  const api = resolveApiBase();
+  const api = getWordPressApiBase();
   if (!api) return null;
 
   try {
@@ -30,7 +22,7 @@ export async function fetchLatestPost(): Promise<SeasonalFeedPost | null> {
 }
 
 export async function fetchPostBySlugFromCms(slug: string): Promise<SeasonalFeedPost | null> {
-  const api = resolveApiBase();
+  const api = getWordPressApiBase();
   if (!api || !slug.trim()) return null;
 
   try {

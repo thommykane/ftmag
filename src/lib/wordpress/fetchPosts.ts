@@ -10,14 +10,19 @@ export type FetchSeasonalPostsResult =
   | { ok: true; posts: SeasonalFeedPost[] }
   | { ok: false; error: string };
 
-async function getJson<T>(url: string): Promise<{ ok: true; data: T } | { ok: false; status: number }> {
-  const res = await fetch(url, {
-    ...FETCH_OPTS,
-    headers: { Accept: "application/json" },
-  });
-  if (!res.ok) return { ok: false, status: res.status };
-  const data = (await res.json()) as T;
-  return { ok: true, data };
+async function getJson<T>(url: string): Promise<{ ok: true; data: T } | { ok: false; status: number; error?: string }> {
+  try {
+    const res = await fetch(url, {
+      ...FETCH_OPTS,
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return { ok: false, status: res.status };
+    const data = (await res.json()) as T;
+    return { ok: true, data };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "Network error";
+    return { ok: false, status: 0, error: msg };
+  }
 }
 
 /** Resolve numeric category id for a tab slug (WP REST). */
@@ -55,12 +60,23 @@ export async function fetchSeasonalPosts(filter: "all" | SeasonalTabSlug): Promi
   const url = `${api}/wp/v2/posts?per_page=50&orderby=date&order=desc&_embed=1${categoryParam}`;
   const r = await getJson<WpPost[]>(url);
   if (!r.ok) {
+    if (r.status === 0) {
+      return {
+        ok: false,
+        error: `Could not reach WordPress (${r.error ?? "network error"}). If the CMS SSL certificate is expired, set WORDPRESS_URL=http://cms.foodandtravelmagazine.com`,
+      };
+    }
     return {
       ok: false,
       error: `WordPress request failed (${r.status}). Check WORDPRESS_URL and that the REST API is public: ${api}/wp/v2/posts`,
     };
   }
 
-  const posts = Array.isArray(r.data) ? r.data.map(mapWpPostToFeed) : [];
-  return { ok: true, posts };
+  try {
+    const posts = Array.isArray(r.data) ? r.data.map(mapWpPostToFeed) : [];
+    return { ok: true, posts };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "Failed to parse posts";
+    return { ok: false, error: msg };
+  }
 }

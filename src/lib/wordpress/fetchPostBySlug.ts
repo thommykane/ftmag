@@ -9,14 +9,19 @@ export type FeaturedArticlePageData = SeasonalFeedPost & {
   bodyHtml: string;
 };
 
-async function getJson<T>(url: string): Promise<{ ok: true; data: T } | { ok: false; status: number }> {
-  const res = await fetch(url, {
-    ...FETCH_OPTS,
-    headers: { Accept: "application/json" },
-  });
-  if (!res.ok) return { ok: false, status: res.status };
-  const data = (await res.json()) as T;
-  return { ok: true, data };
+async function getJson<T>(url: string): Promise<{ ok: true; data: T } | { ok: false; status: number; error?: string }> {
+  try {
+    const res = await fetch(url, {
+      ...FETCH_OPTS,
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return { ok: false, status: res.status };
+    const data = (await res.json()) as T;
+    return { ok: true, data };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "Network error";
+    return { ok: false, status: 0, error: msg };
+  }
 }
 
 export type FetchPostResult =
@@ -37,7 +42,10 @@ export async function fetchWordPressPostBySlug(slug: string): Promise<FetchPostR
   if (!r.ok) {
     return {
       ok: false,
-      error: `WordPress request failed (${r.status}).`,
+      error:
+        r.status === 0
+          ? `Could not reach WordPress (${r.error ?? "network error"}).`
+          : `WordPress request failed (${r.status}).`,
     };
   }
 
@@ -46,14 +54,19 @@ export async function fetchWordPressPostBySlug(slug: string): Promise<FetchPostR
     return { ok: false, error: "Post not found.", notFound: true };
   }
 
-  const feed = mapWpPostToFeed(raw);
-  const bodyHtml = sanitizeWpPostHtml(raw.content?.rendered ?? "");
+  try {
+    const feed = mapWpPostToFeed(raw);
+    const bodyHtml = sanitizeWpPostHtml(raw.content?.rendered ?? "");
 
-  return {
-    ok: true,
-    post: {
-      ...feed,
-      bodyHtml,
-    },
-  };
+    return {
+      ok: true,
+      post: {
+        ...feed,
+        bodyHtml,
+      },
+    };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "Failed to parse post";
+    return { ok: false, error: msg };
+  }
 }
