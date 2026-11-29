@@ -1,6 +1,7 @@
 import { FALL_WINTER_2025_PLACES } from "./fallWinter2025Places";
 import { LOCATIONS_NEW_PLACES, LOCATIONS_PLACE_OVERRIDES } from "./locationsData";
 import { MAJOR_DESTINATIONS_PLACES } from "./majorDestinationsPlaces";
+import { RECENT_PLACES } from "./recentDestinations";
 import { SPRING_SUMMER_2025_PLACES } from "./springSummer2025Places";
 
 export type FallPlaceKind = "city" | "county";
@@ -707,6 +708,7 @@ export function getAllPlacePages(): FallPlace[] {
     ...SPRING_SUMMER_2025_PLACES,
     ...MAJOR_DESTINATIONS_PLACES,
     ...LOCATIONS_NEW_PLACES,
+    ...RECENT_PLACES,
   ].map((p) => {
     // Content from the "Locations Data" archive (newest issue wins) overrides older copies.
     const ov = LOCATIONS_PLACE_OVERRIDES[`${p.stateSlug}/${p.kind}/${p.placeSlug}`];
