@@ -23,11 +23,11 @@ function isNavActive(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const NAV_ITEMS: { label: string; href: string; ready: boolean }[] = [
+const NAV_ITEMS: { label: string; href: string; ready: boolean; random?: boolean }[] = [
   { label: "Welcome", href: "/", ready: true },
   { label: "Our Magazine", href: "/magazines", ready: true },
   { label: "Featured Articles", href: "/featured-articles", ready: true },
-  { label: "Discover & Explore", href: "#", ready: false },
+  { label: "Discover & Explore", href: "/discover", ready: true, random: true },
   { label: "Top Destinations", href: "/top-destinations", ready: true },
   { label: "Top Restaurants", href: "/top-restaurants", ready: true },
   { label: "Top Chefs", href: "/top-chefs", ready: true },
@@ -42,11 +42,13 @@ function NavButton({
   href,
   active,
   ready,
+  random,
 }: {
   label: string;
   href: string;
   active: boolean;
   ready: boolean;
+  random?: boolean;
 }) {
   const base =
     "block w-full min-w-0 shrink overflow-hidden text-ellipsis whitespace-nowrap rounded border px-2.5 py-2 text-left text-[10px] uppercase leading-none tracking-[0.1em] transition";
@@ -54,6 +56,15 @@ function NavButton({
     "border-[#c9a227]/80 bg-white/10 text-white shadow-[inset_0_0_20px_rgba(201,162,39,0.06)]";
   const idleCls =
     "border-transparent text-white hover:border-white/20 hover:bg-white/5 hover:text-white";
+
+  if (ready && random) {
+    // Server-side random redirect: use a plain anchor so every click re-rolls (no client prefetch/cache).
+    return (
+      <a href={href} title={label} className={`${base} ${idleCls}`}>
+        {label}
+      </a>
+    );
+  }
 
   if (ready) {
     return (
@@ -241,6 +252,7 @@ export function SiteChrome({
                 label={item.label}
                 href={item.href}
                 ready={item.ready}
+                random={item.random}
                 active={item.ready && isNavActive(item.href, pathname)}
               />
             ))}
@@ -258,7 +270,15 @@ export function SiteChrome({
           <MobileAuthRow />
           <div className="flex gap-2 overflow-x-auto scrollbar-thin pb-1">
             {NAV_ITEMS.map((item) =>
-              item.ready ? (
+              item.ready && item.random ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="shrink-0 whitespace-nowrap rounded border border-white/20 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-white hover:border-white/35"
+                >
+                  {item.label}
+                </a>
+              ) : item.ready ? (
                 <Link
                   key={item.label}
                   href={item.href}
