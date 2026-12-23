@@ -87,6 +87,15 @@ export default async function AdminHomePage() {
         </li>
         <li>
           <Link
+            href="/admin/accounting"
+            className="text-white underline decoration-[#c9a227]/60 decoration-2 underline-offset-[3px] transition hover:text-[#e8d48b]"
+          >
+            Accounting
+          </Link>
+          <span className="ml-2 text-white/45">— private books, statements, and spending</span>
+        </li>
+        <li>
+          <Link
             href="/admin/main-page"
             className="text-white underline decoration-[#c9a227]/60 decoration-2 underline-offset-[3px] transition hover:text-[#e8d48b]"
           >

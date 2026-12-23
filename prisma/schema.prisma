@@ -155,6 +155,50 @@ model AdBanner {
   @@index([sortOrder])
 }
 
+/// Private books — bank statements and categorized transactions. Admin-only.
+model AccountingStatement {
+  id               String                   @id @default(cuid())
+  filename         String
+  accountLabel     String                   @default("")
+  uploadedAt       DateTime                 @default(now())
+  periodStart      DateTime?
+  periodEnd        DateTime?
+  transactionCount Int                      @default(0)
+  transactions     AccountingTransaction[]
+}
+
+model AccountingTransaction {
+  id             String               @id @default(cuid())
+  statementId    String?
+  statement      AccountingStatement? @relation(fields: [statementId], references: [id], onDelete: SetNull)
+  postedAt       DateTime
+  description    String               @db.Text
+  /// Positive = money in, negative = money out.
+  amountCents    Int
+  category       String               @default("uncategorized")
+  channel        String               @default("other")
+  payee          String               @default("")
+  memo           String               @default("")
+  isSubscription Boolean              @default(false)
+  fingerprint    String               @unique
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@index([postedAt])
+  @@index([category])
+  @@index([channel])
+  @@index([payee])
+}
+
+model AccountingRule {
+  id        String   @id @default(cuid())
+  pattern   String
+  category  String
+  payee     String   @default("")
+  channel   String   @default("")
+  createdAt DateTime @default(now())
+}
+
 /// Singleton homepage slot config — /admin/main-page
 model HomePageConfig {
   id                    String   @id @default("default")
