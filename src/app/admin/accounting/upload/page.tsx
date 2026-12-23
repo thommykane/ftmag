@@ -8,8 +8,8 @@ export default async function AccountingUploadPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h2 className="text-2xl font-semibold tracking-tight">Upload statements</h2>
-        <p className="mt-1 text-sm text-neutral-600">Drop in every account. Duplicate lines are skipped.</p>
+        <h2 className="text-2xl font-semibold tracking-tight">Bulk upload</h2>
+        <p className="mt-1 text-sm text-neutral-600">Drop a whole folder of statements. Each file is read on its own, and duplicate lines are skipped.</p>
       </header>
       <UploadForm />
       <section>

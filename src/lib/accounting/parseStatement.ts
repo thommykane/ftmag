@@ -20,10 +20,6 @@ function parseDate(raw: string): Date | null {
   }
   const ofx = s.match(/^(\d{4})(\d{2})(\d{2})/);
   if (ofx) return new Date(Date.UTC(+ofx[1], +ofx[2] - 1, +ofx[3]));
-  const d = new Date(s);
-  if (!Number.isNaN(d.getTime())) {
-    return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  }
   return null;
 }
 
@@ -133,36 +129,178 @@ export function parseOfx(text: string): ParsedTxn[] {
   return rows;
 }
 
-export function parsePlainText(text: string): ParsedTxn[] {
-  const rows: ParsedTxn[] = [];
-  const lineRe =
-    /(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{4}-\d{2}-\d{2})\s+(.+?)\s+(-?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?)/g;
-  for (const line of text.split(/\r?\n/)) {
-    lineRe.lastIndex = 0;
-    const m = lineRe.exec(line);
-    if (!m) continue;
-    const postedAt = parseDate(m[1]);
-    const amountCents = parseMoneyToCents(m[3]);
-    if (!postedAt || amountCents == null || amountCents === 0) continue;
-    rows.push({ postedAt, description: m[2].trim(), amountCents, memo: "" });
+const MONTHS: Record<string, number> = {
+  jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+  may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8, sep: 9, sept: 9,
+  september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
+};
+
+const MONEY_RE = /[-+]?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?-?|[-+]?\$?\(?\d+\.\d{2}\)?-?/g;
+
+function inferYear(text: string, filename = ""): number {
+  const fromName = filename.match(/20\d{2}/);
+  if (fromName) return Number(fromName[0]);
+  const years = Array.from(text.matchAll(/\b(20\d{2})\b/g)).map((m) => Number(m[1]));
+  if (years.length) {
+    const counts = new Map<number, number>();
+    for (const y of years) counts.set(y, (counts.get(y) ?? 0) + 1);
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1])[0][0];
   }
+  return new Date().getUTCFullYear();
+}
+
+function parseFlexibleDate(raw: string, yearHint: number): Date | null {
+  const s = raw.trim();
+  const full = parseDate(s);
+  if (full) return full;
+  const md = s.match(/^(\d{1,2})[\/\-.](\d{1,2})$/);
+  if (md) {
+    const month = +md[1];
+    const day = +md[2];
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    return new Date(Date.UTC(yearHint, month - 1, day));
+  }
+  const named = s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:,?\s+(\d{2,4}))?$/);
+  if (named) {
+    const month = MONTHS[named[1].toLowerCase()];
+    if (!month) return null;
+    let y = named[3] ? +named[3] : yearHint;
+    if (y < 100) y += 2000;
+    return new Date(Date.UTC(y, month - 1, +named[2]));
+  }
+  return null;
+}
+
+function isNoiseLine(line: string): boolean {
+  return /^(page \d|account number|statement period|beginning balance|ending balance|previous balance|new balance|total |deposits and|withdrawals and|customer service|www\.|member fdic)/i.test(
+    line.trim(),
+  );
+}
+
+function amountsOnLine(line: string): { raw: string; index: number }[] {
+  const out: { raw: string; index: number }[] = [];
+  MONEY_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = MONEY_RE.exec(line))) {
+    if (!/\.\d{2}/.test(m[0])) continue;
+    out.push({ raw: m[0], index: m.index });
+  }
+  return out;
+}
+
+function signedAmount(raw: string, description: string): number | null {
+  const cents = parseMoneyToCents(raw);
+  if (cents == null || cents === 0) return null;
+  if (raw.includes("-") || raw.includes("(") || raw.trim().startsWith("+")) return cents;
+  const d = description.toLowerCase();
+  if (/(deposit|credit|payroll|refund|interest|transfer from|zelle from|payment received|direct dep)/.test(d)) {
+    return Math.abs(cents);
+  }
+  return -Math.abs(cents);
+}
+
+function dateAtStart(line: string, yearHint: number): { postedAt: Date; rest: string } | null {
+  const m = line.match(
+    /^(\d{1,2}[\/\-.]\d{1,2}(?:[\/\-.]\d{2,4})?|\d{4}-\d{2}-\d{2}|[A-Za-z]{3,9}\.?\s+\d{1,2}(?:,?\s+\d{2,4})?)\b\s*(.*)$/,
+  );
+  if (!m) return null;
+  if (/^[-+]?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?-?$/.test(line.trim())) return null;
+  const postedAt = parseFlexibleDate(m[1], yearHint);
+  if (!postedAt) return null;
+  return { postedAt, rest: m[2].trim() };
+}
+
+export function parsePlainText(text: string, filename = ""): ParsedTxn[] {
+  const yearHint = inferYear(text, filename);
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+
+  const rows: ParsedTxn[] = [];
+  let pendingDate: Date | null = null;
+  let pendingDesc: string[] = [];
+
+  function flush(amountRaw: string) {
+    const description = pendingDesc.join(" ").replace(/\s+/g, " ").trim();
+    const amountCents = signedAmount(amountRaw, description);
+    if (!pendingDate || !description || amountCents == null) return;
+    rows.push({ postedAt: pendingDate, description, amountCents, memo: "" });
+    pendingDesc = [];
+  }
+
+  for (const line of lines) {
+    if (isNoiseLine(line)) continue;
+    const started = dateAtStart(line, yearHint);
+    const monies = amountsOnLine(line);
+
+    if (started) {
+      pendingDate = started.postedAt;
+      pendingDesc = started.rest ? [started.rest] : [];
+      if (monies.length) {
+        const amount = monies.length >= 2 ? monies[monies.length - 2] : monies[0];
+        const desc = started.rest.slice(0, Math.max(0, amount.index - (line.length - started.rest.length))).trim() || started.rest;
+        pendingDesc = [desc.replace(/[-+]?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?-?/g, "").trim() || desc];
+        flush(amount.raw);
+      }
+      continue;
+    }
+
+    if (pendingDate && monies.length && !pendingDesc.length) {
+      pendingDesc = [line.replace(/[-+]?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?-?/g, "").trim()];
+      const amount = monies.length >= 2 ? monies[monies.length - 2] : monies[0];
+      flush(amount.raw);
+      continue;
+    }
+
+    if (pendingDate && monies.length) {
+      pendingDesc.push(line.replace(/[-+]?\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})\)?-?/g, "").trim());
+      const amount = monies.length >= 2 ? monies[monies.length - 2] : monies[0];
+      flush(amount.raw);
+      continue;
+    }
+
+    if (pendingDate) pendingDesc.push(line);
+  }
+
   return rows;
 }
 
-export async function parsePdf(buf: Buffer): Promise<ParsedTxn[]> {
+async function extractPdfLines(buf: Buffer): Promise<string> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.js");
   const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
-  const parts: string[] = [];
+  const pages: string[] = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i);
     const content = await page.getTextContent();
-    const line = content.items
-      .map((item) => ("str" in item ? item.str : ""))
-      .join(" ")
-      .replace(/\s+/g, " ");
-    parts.push(line);
+    const rows = new Map<number, { x: number; str: string }[]>();
+    for (const item of content.items) {
+      if (!("str" in item) || !item.str.trim()) continue;
+      const x = item.transform[4] ?? 0;
+      const y = Math.round((item.transform[5] ?? 0) * 2) / 2;
+      const list = rows.get(y) ?? [];
+      list.push({ x, str: item.str });
+      rows.set(y, list);
+    }
+    const lines = Array.from(rows.entries())
+      .sort((a, b) => b[0] - a[0])
+      .map(([, parts]) =>
+        parts
+          .sort((a, b) => a.x - b.x)
+          .map((p) => p.str)
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim(),
+      )
+      .filter(Boolean);
+    pages.push(lines.join("\n"));
   }
-  return parsePlainText(parts.join("\n"));
+  return pages.join("\n");
+}
+
+export async function parsePdf(buf: Buffer, filename = ""): Promise<ParsedTxn[]> {
+  const text = await extractPdfLines(buf);
+  return parsePlainText(text, filename);
 }
 
 export async function parseStatementFile(filename: string, buf: Buffer): Promise<ParsedTxn[]> {
@@ -173,9 +311,9 @@ export async function parseStatementFile(filename: string, buf: Buffer): Promise
     if (rows.length) return rows;
   }
   if (lower.endsWith(".pdf") || buf.subarray(0, 4).toString() === "%PDF") {
-    return parsePdf(buf);
+    return parsePdf(buf, filename);
   }
   const csv = parseCsv(text);
   if (csv.length) return csv;
-  return parsePlainText(text);
+  return parsePlainText(text, filename);
 }

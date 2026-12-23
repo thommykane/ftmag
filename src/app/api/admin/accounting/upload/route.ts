@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       const buf = Buffer.from(await file.arrayBuffer());
       const parsed = await parseStatementFile(file.name, buf);
       if (!parsed.length) {
-        results.push({ filename: file.name, imported: 0, skipped: 0, parsed: 0, error: "No transactions found. Export CSV or OFX from the bank if this is a PDF." });
+        results.push({ filename: file.name, imported: 0, skipped: 0, parsed: 0, error: "No transactions found in this file. If it is a scanned PDF image, the bank text could not be read." });
         continue;
       }
 

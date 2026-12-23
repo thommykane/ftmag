@@ -35,7 +35,7 @@ export function categoryLabel(slug: string): string {
 
 export const NAV_LINKS = [
   { href: "/admin/accounting", label: "Overview" },
-  { href: "/admin/accounting/upload", label: "Upload" },
+  { href: "/admin/accounting/upload", label: "Bulk upload" },
   { href: "/admin/accounting/transactions", label: "Transactions" },
   { href: "/admin/accounting/categories", label: "Categories" },
   { href: "/admin/accounting/subscriptions", label: "Subscriptions" },
