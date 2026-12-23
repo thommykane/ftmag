@@ -10,6 +10,7 @@ function cov(file: string) {
 
 /** Branded FlipHTML5 reader on magazines.foodandtravelmagazine.com */
 const FB = {
+  winter2026: "https://magazines.foodandtravelmagazine.com/books/wdiq/",
   holiday2026: "https://magazines.foodandtravelmagazine.com/books/ubfj/",
   spring2026: "https://magazines.foodandtravelmagazine.com/books/cbkx/",
   winter2025: "https://magazines.foodandtravelmagazine.com/books/izvi/",
@@ -27,6 +28,18 @@ export async function seedMagazinesIfEmpty(prisma: PrismaClient) {
 
   await prisma.magazine.createMany({
     data: [
+      {
+        slug: "winter-2026",
+        displayTitle: "Winter 2026",
+        releaseDate: new Date("2026-12-07"),
+        releaseLabel: "December 7, 2026",
+        blurb:
+          "The Winter 2026 issue of Food & Travel Magazine opens with an exclusive cover interview with Chef Guy Fieri—restaurateur, Emmy Award-winning host, and the Mayor of Flavortown—on the road from a childhood pretzel cart to Diners, Drive-Ins and Dives and a Hollywood Walk of Fame star. Winter destination travel fills the issue: a weekend in Ruidoso, New Mexico; Page Valley, Virginia, cabin country between the Blue Ridge and Massanutten mountains; and The People’s Coast of Oregon, from the Beach Bill shoreline to the Oregon Coast Seafood Trail. Also inside: a restaurant review of Chito Gvrito, Georgian cooking in New York’s Gramercy, plus stops from Provincetown and Fayetteville to Skagway, Santa Fe, Lodi, and Walla Walla. This edition is built for the table and the trip—where to go, what to taste, and why it matters this season.",
+        coverSrc: cov("foodandtravel-winter-2026.jpg"),
+        pdfSrc: "",
+        flipbookUrl: FB.winter2026,
+        purchaseUrl: null,
+      },
       {
         slug: "holiday-2026",
         displayTitle: "Holiday 2026",
