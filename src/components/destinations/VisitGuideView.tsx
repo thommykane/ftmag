@@ -32,7 +32,7 @@ export function VisitGuideView({
         ← {stateName}
       </Link>
 
-      <section className="relative -mx-4 min-h-[min(62vh,640px)] overflow-hidden rounded-xl border border-[#c9a227]/25 md:-mx-2">
+      <section className="relative -mx-3 min-h-[min(56vh,640px)] overflow-hidden rounded-xl border border-[#c9a227]/25 lg:-mx-2">
         <div className="absolute inset-0">
           {heroImage ? (
             <Image

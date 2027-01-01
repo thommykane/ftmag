@@ -23,8 +23,8 @@ export default async function MagazinesPage() {
   const issues = await getMagazineIssuesSorted();
 
   return (
-    <div className="w-full max-w-none min-w-0 -mr-2 self-stretch pb-20 pt-4 md:pt-4">
-      <div className="w-full bg-white pl-3 pr-4 py-8 text-left text-zinc-900 shadow-[0_2px_40px_rgba(0,0,0,0.12)] sm:pl-5 sm:pr-8 sm:py-10 md:pl-6 md:pr-12 lg:pl-8 lg:pr-16">
+    <div className="w-full max-w-none min-w-0 self-stretch pb-8 pt-1">
+      <div className="w-full bg-white px-4 py-8 text-left text-zinc-900 shadow-[0_2px_40px_rgba(0,0,0,0.12)] sm:px-6 sm:py-10 lg:px-10">
         <header className="mb-10 max-w-none border-b border-zinc-200 pb-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-14">
             <div className="min-w-0 flex-1">

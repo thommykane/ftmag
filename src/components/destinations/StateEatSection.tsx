@@ -32,7 +32,7 @@ export function StateEatSection({
         </p>
       </header>
 
-      <div className="mb-3 hidden gap-2 border-b border-white/10 pb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#e8d48b]/70 sm:grid sm:grid-cols-[75px_minmax(160px,1.4fr)_minmax(72px,0.75fr)_minmax(80px,0.85fr)_minmax(88px,1fr)_48px_minmax(72px,0.65fr)] sm:px-1">
+      <div className="mb-3 hidden gap-2 overflow-x-auto border-b border-white/10 pb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#e8d48b]/70 2xl:grid 2xl:min-w-[1040px] 2xl:grid-cols-[75px_minmax(160px,1.4fr)_minmax(72px,0.75fr)_minmax(80px,0.85fr)_minmax(88px,1fr)_48px_minmax(72px,0.65fr)] 2xl:px-1">
         <span />
         <span>Restaurant</span>
         <span>Cuisine</span>

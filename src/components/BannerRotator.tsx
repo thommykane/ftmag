@@ -61,7 +61,7 @@ export function BannerRotator({ banners }: Props) {
               aria-label={`Show banner ${i + 1}`}
               aria-current={i === index ? "true" : undefined}
               onClick={() => setIndex(i)}
-              className={`h-1.5 w-1.5 rounded-full transition ${
+              className={`h-2.5 w-2.5 rounded-full transition sm:h-2 sm:w-2 ${
                 i === index ? "bg-[#c9a227]" : "bg-white/30 hover:bg-white/50"
               }`}
             />

@@ -12,13 +12,23 @@
 html {
   height: 100%;
   background-color: #000000;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100%;
   color: #ffffff;
   background-color: #000000;
+  overflow-x: clip;
 }
+
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
 
 /* Full-viewport looped video — same layering idea as Cosmic Empire */
 .ftmag-bg {
@@ -189,6 +199,17 @@ body {
 .ftmag-wp-content iframe {
   max-width: 100%;
   border-radius: 0.5rem;
+}
+
+.ftmag-wp-content table,
+.ftmag-wp-content pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ftmag-wp-content {
+  overflow-wrap: anywhere;
 }
 
 .scrollbar-thin::-webkit-scrollbar {

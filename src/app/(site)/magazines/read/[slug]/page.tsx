@@ -22,8 +22,8 @@ export default async function MagazineReadPage({ params }: Props) {
   if (!issue) notFound();
 
   return (
-    <div className="w-full max-w-none min-w-0 -mr-2 self-stretch pb-24 pt-4 md:pt-4">
-      <div className="w-full bg-white pl-3 pr-4 py-6 text-left text-zinc-900 shadow-[0_2px_40px_rgba(0,0,0,0.12)] sm:pl-6 sm:pr-10 sm:py-8 md:pl-8 md:pr-14">
+    <div className="w-full max-w-none min-w-0 self-stretch pb-8 pt-1">
+      <div className="w-full bg-white px-4 py-6 text-left text-zinc-900 shadow-[0_2px_40px_rgba(0,0,0,0.12)] sm:px-8 sm:py-8 lg:px-12">
         <div className="mb-6 flex flex-wrap items-center gap-4 border-b border-zinc-200 pb-6">
           <Link
             href="/magazines"

@@ -6,7 +6,7 @@ export default async function AdminHomePage() {
   await requireAdminPage();
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-24">
+    <div className="mx-auto max-w-lg px-4 py-10 md:py-16">
       <div className="mb-6 flex items-center justify-between gap-3">
         <h1 className="text-lg uppercase tracking-[0.28em] text-[#c9a227]">Admin</h1>
         <AdminLogoutButton />

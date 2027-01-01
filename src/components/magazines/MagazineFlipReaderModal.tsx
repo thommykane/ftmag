@@ -54,7 +54,7 @@ export function MagazineFlipReaderModal({ issue, open, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/88 backdrop-blur-[2px] p-4 md:p-6"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/88 p-0 backdrop-blur-[2px] md:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`Food & Travel Magazine reader — ${issue.displayTitle}`}

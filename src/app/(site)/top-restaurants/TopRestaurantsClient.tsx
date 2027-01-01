@@ -121,10 +121,10 @@ export function TopRestaurantsClient({
     (!!country && country !== "United States" && country !== "");
 
   const headerGrid = regionalRowLayout
-    ? "sm:grid-cols-[40px_75px_minmax(176px,1.55fr)_minmax(88px,0.55fr)_minmax(88px,0.55fr)_minmax(72px,0.5fr)_minmax(64px,0.46fr)_minmax(64px,0.46fr)_minmax(84px,0.58fr)_minmax(76px,0.42fr)]"
+    ? "2xl:grid-cols-[40px_75px_minmax(176px,1.55fr)_minmax(88px,0.55fr)_minmax(88px,0.55fr)_minmax(72px,0.5fr)_minmax(64px,0.46fr)_minmax(64px,0.46fr)_minmax(84px,0.58fr)_minmax(76px,0.42fr)]"
     : showCountryCol
-      ? "sm:grid-cols-[40px_75px_minmax(176px,1.55fr)_minmax(68px,0.48fr)_minmax(68px,0.48fr)_minmax(72px,0.45fr)_minmax(72px,0.5fr)_minmax(64px,0.46fr)_minmax(64px,0.46fr)_minmax(84px,0.58fr)_minmax(76px,0.42fr)]"
-      : "sm:grid-cols-[40px_75px_minmax(176px,1.55fr)_minmax(68px,0.48fr)_minmax(68px,0.48fr)_minmax(72px,0.5fr)_minmax(64px,0.46fr)_minmax(64px,0.46fr)_minmax(84px,0.58fr)_minmax(76px,0.42fr)]";
+      ? "2xl:grid-cols-[40px_75px_minmax(176px,1.55fr)_minmax(68px,0.48fr)_minmax(68px,0.48fr)_minmax(72px,0.45fr)_minmax(72px,0.5fr)_minmax(64px,0.46fr)_minmax(64px,0.46fr)_minmax(84px,0.58fr)_minmax(76px,0.42fr)]"
+      : "2xl:grid-cols-[40px_75px_minmax(176px,1.55fr)_minmax(68px,0.48fr)_minmax(68px,0.48fr)_minmax(72px,0.5fr)_minmax(64px,0.46fr)_minmax(64px,0.46fr)_minmax(84px,0.58fr)_minmax(76px,0.42fr)]";
 
   const totalRanked =
     restaurantsNational.length + restaurantsEurope.length + restaurantsItaly.length;
@@ -210,9 +210,9 @@ export function TopRestaurantsClient({
         </p>
       </div>
 
-      <div className="mb-3 hidden overflow-x-auto font-sans sm:block">
+      <div className="mb-3 hidden overflow-x-auto font-sans 2xl:block">
         <div
-          className={`min-w-[1040px] gap-2 border-b border-white/10 pb-2 text-[11px] font-medium uppercase tracking-[0.08em] text-white/45 sm:grid sm:items-end sm:gap-x-2 sm:px-1 ${headerGrid}`}
+          className={`min-w-[1040px] gap-2 border-b border-white/10 pb-2 text-[11px] font-medium uppercase tracking-[0.08em] text-white/45 2xl:grid 2xl:items-end 2xl:gap-x-2 2xl:px-1 ${headerGrid}`}
         >
           <span>#</span>
           <span />

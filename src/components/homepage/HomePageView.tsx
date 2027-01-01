@@ -68,7 +68,7 @@ export function HomePageView({ content }: Props) {
       </div>
 
       {/* Row 3 — chef · restaurant · recipe (compact) */}
-      <div className="grid gap-4 sm:grid-cols-3 md:gap-5 md:items-stretch">
+      <div className="grid gap-4 md:grid-cols-3 md:gap-5 md:items-stretch">
         {chef ? (
           <HomeChefCompact chef={chef} eyebrow={config.chefTitle} />
         ) : (

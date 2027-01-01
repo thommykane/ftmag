@@ -26,7 +26,7 @@ export function ThingsToExplorePanel({
       <dl className="space-y-2 text-sm">
         {ROWS.map(({ key, label }) => (
           <div key={key} className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-2 last:border-0 last:pb-0">
-            <dt className="text-[11px] text-white/75">{label}</dt>
+            <dt className="min-w-0 text-[11px] leading-snug text-white/75">{label}</dt>
             <dd className="shrink-0 tabular-nums text-xs font-medium text-white">({counts[key]})</dd>
           </div>
         ))}

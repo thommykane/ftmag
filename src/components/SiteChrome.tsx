@@ -43,24 +43,25 @@ function NavButton({
   active,
   ready,
   random,
+  onNavigate,
 }: {
   label: string;
   href: string;
   active: boolean;
   ready: boolean;
   random?: boolean;
+  onNavigate?: () => void;
 }) {
   const base =
-    "block w-full min-w-0 shrink overflow-hidden text-ellipsis whitespace-nowrap rounded border px-2.5 py-2 text-left text-[10px] uppercase leading-none tracking-[0.1em] transition";
+    "block w-full min-w-0 rounded border px-3 py-2.5 text-left text-[11px] uppercase leading-snug tracking-[0.12em] transition lg:px-2.5 lg:py-2 lg:text-[10px] lg:leading-none lg:tracking-[0.1em]";
   const activeCls =
     "border-[#c9a227]/80 bg-white/10 text-white shadow-[inset_0_0_20px_rgba(201,162,39,0.06)]";
   const idleCls =
     "border-transparent text-white hover:border-white/20 hover:bg-white/5 hover:text-white";
 
   if (ready && random) {
-    // Server-side random redirect: use a plain anchor so every click re-rolls (no client prefetch/cache).
     return (
-      <a href={href} title={label} className={`${base} ${idleCls}`}>
+      <a href={href} title={label} className={`${base} ${idleCls}`} onClick={onNavigate}>
         {label}
       </a>
     );
@@ -68,7 +69,7 @@ function NavButton({
 
   if (ready) {
     return (
-      <Link href={href} title={label} className={`${base} ${active ? activeCls : idleCls}`}>
+      <Link href={href} title={label} className={`${base} ${active ? activeCls : idleCls}`} onClick={onNavigate}>
         {label}
       </Link>
     );
@@ -95,7 +96,7 @@ const loginBtnClass =
 const logoutBtnClass =
   "w-full rounded border-2 border-white/40 bg-black/40 px-3 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition hover:border-[#c9a227]/50 hover:bg-black/55";
 
-function SidebarAuthBlock() {
+function useAuthUser() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<{ email: string } | null>(null);
@@ -119,6 +120,11 @@ function SidebarAuthBlock() {
     router.refresh();
   }
 
+  return { user, logout, pathname };
+}
+
+function SidebarAuthBlock() {
+  const { user, logout, pathname } = useAuthUser();
   const adminActive = pathname.startsWith("/admin");
 
   return (
@@ -144,61 +150,39 @@ function SidebarAuthBlock() {
   );
 }
 
-function MobileAuthRow() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const [user, setUser] = useState<{ email: string } | null>(null);
-
-  const refreshMe = useCallback(() => {
-    void fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
-      .then((r) => r.json())
-      .then((d: { user?: { email: string } | null }) => setUser(d.user ?? null))
-      .catch(() => setUser(null));
-  }, []);
-
-  useEffect(() => {
-    refreshMe();
-  }, [pathname, refreshMe]);
-
-  async function logout() {
-    await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
-    setUser(null);
-    router.refresh();
-  }
-
+function CompactAuth({ onNavigate }: { onNavigate?: () => void }) {
+  const { user, logout, pathname } = useAuthUser();
   const adminActive = pathname.startsWith("/admin");
 
+  if (user) {
+    return (
+      <div className="flex items-center gap-2">
+        <Link
+          href="/admin"
+          onClick={onNavigate}
+          className={`text-[10px] uppercase tracking-[0.16em] text-[#c9a227]/90 underline decoration-[#c9a227]/45 underline-offset-2 ${adminActive ? "text-[#e8d48b]" : ""}`}
+        >
+          Admin
+        </Link>
+        <button
+          type="button"
+          onClick={() => void logout()}
+          className="rounded border border-white/40 bg-black/40 px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white"
+        >
+          Log out
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="mb-2 flex flex-col gap-2">
-      {user ? (
-        <>
-          <Link
-            href="/admin"
-            className={`text-center text-[10px] uppercase tracking-[0.2em] text-[#c9a227]/90 underline decoration-[#c9a227]/45 underline-offset-2 ${adminActive ? "text-[#e8d48b]" : ""}`}
-          >
-            Admin
-          </Link>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => void logout()}
-              className="shrink-0 rounded border-2 border-white/40 bg-black/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white"
-            >
-              Log out
-            </button>
-          </div>
-        </>
-      ) : (
-        <div className="flex gap-2">
-          <Link
-            href="/admin/login"
-            className="shrink-0 rounded border-2 border-[#c9a227] bg-[#6E0F1F] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_4px_16px_rgba(0,0,0,0.35)]"
-          >
-            Login
-          </Link>
-        </div>
-      )}
-    </div>
+    <Link
+      href="/admin/login"
+      onClick={onNavigate}
+      className="rounded border-2 border-[#c9a227] bg-[#6E0F1F] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_4px_16px_rgba(0,0,0,0.35)]"
+    >
+      Login
+    </Link>
   );
 }
 
@@ -210,32 +194,121 @@ export function SiteChrome({
   banners?: AdBannerDTO[];
 }) {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-dvh overflow-x-clip">
       <VideoBackground />
 
-      {/* Mobile logo */}
-      <div className="pointer-events-none fixed left-1/2 top-4 z-20 -translate-x-1/2 select-none md:hidden">
-        <Image
-          src="/logo.png"
-          alt="Food and Travel Magazine"
-          width={175}
-          height={175}
-          className="pointer-events-auto h-[175px] w-[175px] object-contain opacity-95 drop-shadow-[0_0_24px_rgba(0,0,0,0.5)]"
-          priority
-        />
-      </div>
+      <header className="sticky top-0 z-40 border-b border-[#6e0f1f]/70 bg-black/80 px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-md lg:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="Food and Travel Magazine home">
+            <Image
+              src="/logo.png"
+              alt="Food and Travel Magazine"
+              width={72}
+              height={72}
+              className="h-14 w-14 shrink-0 object-contain opacity-95 drop-shadow-[0_0_16px_rgba(0,0,0,0.45)] sm:h-16 sm:w-16"
+              priority
+            />
+            <span className="hidden min-w-0 truncate text-[10px] uppercase tracking-[0.28em] text-white/80 sm:block">
+              Eat. Stay. Explore.
+            </span>
+          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <CompactAuth />
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/25 bg-black/40 text-white"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-site-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+              <span aria-hidden className="flex flex-col gap-1.5">
+                <span className={`block h-0.5 w-5 bg-white transition ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
+                <span className={`block h-0.5 w-5 bg-white transition ${menuOpen ? "opacity-0" : ""}`} />
+                <span className={`block h-0.5 w-5 bg-white transition ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
 
-      <div className="relative z-10 mx-auto flex max-w-[1920px] min-h-screen">
-        <nav className="hidden w-80 min-w-0 shrink-0 flex-col gap-1 p-4 pt-4 text-white md:flex" aria-label="Primary navigation">
+      {menuOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/70"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          />
+          <nav
+            id="mobile-site-menu"
+            className="absolute inset-y-0 right-0 flex w-[min(100%,20rem)] flex-col overflow-y-auto border-l border-[#6e0f1f]/80 bg-[#0a0506] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] shadow-[-16px_0_40px_rgba(0,0,0,0.45)]"
+            aria-label="Primary navigation"
+          >
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-white/70">Menu</p>
+              <button
+                type="button"
+                className="rounded border border-white/25 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+            <div className="mb-4">
+              <CompactAuth onNavigate={() => setMenuOpen(false)} />
+            </div>
+            <div className="space-y-1.5">
+              {NAV_ITEMS.map((item) => (
+                <NavButton
+                  key={item.label}
+                  label={item.label}
+                  href={item.href}
+                  ready={item.ready}
+                  random={item.random}
+                  active={item.ready && isNavActive(item.href, pathname)}
+                  onNavigate={() => setMenuOpen(false)}
+                />
+              ))}
+            </div>
+          </nav>
+        </div>
+      ) : null}
+
+      <div className="relative z-10 mx-auto flex min-h-dvh max-w-[1920px]">
+        <nav
+          className="hidden w-64 min-w-0 shrink-0 flex-col gap-1 p-4 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto xl:w-72"
+          aria-label="Primary navigation"
+        >
           <div className="mb-3 flex w-full flex-col items-center gap-2">
             <Image
               src="/logo.png"
               alt=""
-              width={175}
-              height={175}
-              className="h-[175px] w-[175px] object-contain opacity-95 drop-shadow-[0_0_20px_rgba(0,0,0,0.45)]"
+              width={160}
+              height={160}
+              className="h-[140px] w-[140px] object-contain opacity-95 drop-shadow-[0_0_20px_rgba(0,0,0,0.45)] xl:h-[175px] xl:w-[175px]"
               priority
             />
             <p className="text-center text-[10px] font-normal uppercase tracking-[0.42em] text-white/90">
@@ -259,50 +332,11 @@ export function SiteChrome({
           </div>
         </nav>
 
-        <main className="flex min-h-screen min-w-0 flex-1 flex-col gap-4 pl-4 pr-2 pb-36 pt-44 md:pb-6 md:pl-2 md:pr-2 md:pt-4">
+        <main className="flex min-h-dvh min-w-0 flex-1 flex-col gap-4 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 lg:px-2 lg:pb-6 lg:pt-4">
           {banners.length > 0 ? <BannerRotator banners={banners} /> : null}
           {children}
         </main>
       </div>
-
-      <nav className="fixed bottom-4 left-4 right-4 z-20 md:hidden" aria-label="Mobile navigation">
-        <div className="ftmag-panel rounded-lg p-2">
-          <MobileAuthRow />
-          <div className="flex gap-2 overflow-x-auto scrollbar-thin pb-1">
-            {NAV_ITEMS.map((item) =>
-              item.ready && item.random ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="shrink-0 whitespace-nowrap rounded border border-white/20 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-white hover:border-white/35"
-                >
-                  {item.label}
-                </a>
-              ) : item.ready ? (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={`shrink-0 whitespace-nowrap rounded border px-3 py-2 text-[10px] uppercase tracking-[0.16em] ${
-                    isNavActive(item.href, pathname)
-                      ? "border-[#c9a227]/80 bg-white/10 text-white"
-                      : "border-white/20 text-white hover:border-white/35"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span
-                  key={item.label}
-                  className="shrink-0 cursor-default whitespace-nowrap rounded border border-white/15 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-white/45"
-                  title="Coming soon"
-                >
-                  {item.label}
-                </span>
-              ),
-            )}
-          </div>
-        </div>
-      </nav>
     </div>
   );
 }
