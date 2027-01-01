@@ -1,9 +1,7 @@
 /**
  * Live WordPress CMS (SiteGround).
- * Prefer HTTP until the new SSL cert is installed/propagated on cms.foodandtravelmagazine.com
- * (as of now the host still presents a cert that expired Nov 5, 2026).
  */
-const CMS_ORIGIN = "http://cms.foodandtravelmagazine.com";
+const CMS_ORIGIN = "https://cms.foodandtravelmagazine.com";
 
 function stripTrailingSlash(url: string): string {
   return url.replace(/\/$/, "");
@@ -19,7 +17,7 @@ function isMarketingSite(url: string): boolean {
   }
 }
 
-/** Prefer HTTP for cms.* while the SSL certificate is expired. */
+/** Prefer HTTPS for cms.foodandtravelmagazine.com. */
 function normalizeCmsOrigin(url: string): string {
   try {
     const u = new URL(url);
@@ -33,7 +31,7 @@ function normalizeCmsOrigin(url: string): string {
 }
 
 /**
- * Base URL for WP REST API, e.g. http://cms.foodandtravelmagazine.com/wp-json
+ * Base URL for WP REST API, e.g. https://cms.foodandtravelmagazine.com/wp-json
  * Falls back to the CMS when WORDPRESS_URL is unset or pointed at the marketing site.
  */
 export function getWordPressApiBase(): string | null {

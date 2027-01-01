@@ -20,12 +20,11 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    // Proxy CMS media while cms.foodandtravelmagazine.com HTTPS cert is broken/propagating.
-    // Once HTTPS works end-to-end, image URLs can point at the CMS directly again.
+    // Keep the old proxy path working for any cached pages that still request /cms-media.
     return [
       {
         source: "/cms-media/:path*",
-        destination: "http://cms.foodandtravelmagazine.com/:path*",
+        destination: "https://cms.foodandtravelmagazine.com/:path*",
       },
     ];
   },

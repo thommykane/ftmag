@@ -63,7 +63,7 @@ export async function fetchSeasonalPosts(filter: "all" | SeasonalTabSlug): Promi
     if (r.status === 0) {
       return {
         ok: false,
-        error: `Could not reach WordPress (${r.error ?? "network error"}). If the CMS SSL certificate is expired, set WORDPRESS_URL=http://cms.foodandtravelmagazine.com`,
+        error: `Could not reach WordPress (${r.error ?? "network error"}). Check WORDPRESS_URL and that https://cms.foodandtravelmagazine.com is reachable.`,
       };
     }
     return {
